@@ -1,0 +1,12 @@
+data:
+  raw: data/dataset_v4.csv
+  processed: data/processed.csv
+target: "MedHouseVal"
+
+models:
+  rf:
+    n_estimators: 100
+    max_depth: 5
+  gb:
+    n_estimators: 100
+    learning_rate: 0.1
