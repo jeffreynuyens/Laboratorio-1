@@ -1,0 +1,53 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python3 src/preprocess.py
+    deps:
+    - path: data/dataset_v1.csv
+      hash: md5
+      md5: fa9fe4cf24f70b69ac65fb33062ddf34
+      size: 1915795
+    - path: params.yaml
+      hash: md5
+      md5: 74c1f1f7177943796e107c409860f01c
+      size: 191
+    - path: src/preprocess.py
+      hash: md5
+      md5: bcd7f2e4ec53b80261072f18562cf4aa
+      size: 386
+    outs:
+    - path: data/processed.csv
+      hash: md5
+      md5: c95a4228b96818faacf05d563e3a3c02
+      size: 1892161
+  train:
+    cmd: python3 src/train.py
+    deps:
+    - path: data/processed.csv
+      hash: md5
+      md5: c95a4228b96818faacf05d563e3a3c02
+      size: 1892161
+    - path: params.yaml
+      hash: md5
+      md5: 74c1f1f7177943796e107c409860f01c
+      size: 191
+    - path: src/train.py
+      hash: md5
+      md5: 0634c69f8516ab918be66c8d1d67bf61
+      size: 1054
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: df9e088e4f21b85c83c3c962cc029c55
+      size: 155
+  evaluate:
+    cmd: python3 src/evaluate.py
+    deps:
+    - path: metrics.json
+      hash: md5
+      md5: df9e088e4f21b85c83c3c962cc029c55
+      size: 155
+    - path: src/evaluate.py
+      hash: md5
+      md5: 55da9e9f3426f7606ac74f86ca53f06d
+      size: 300

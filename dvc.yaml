@@ -1,0 +1,24 @@
+stages:
+  preprocess:
+    cmd: python3 src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/dataset_v1.csv
+      - params.yaml
+    outs:
+      - data/processed.csv
+
+  train:
+    cmd: python3 src/train.py
+    deps:
+      - src/train.py
+      - data/processed.csv
+      - params.yaml
+    metrics:
+      - metrics.json
+
+  evaluate:
+    cmd: python3 src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - metrics.json
